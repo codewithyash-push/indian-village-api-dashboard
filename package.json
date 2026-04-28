@@ -1,0 +1,30 @@
+{
+  "name": "indian-village-backend",
+  "version": "1.0.0",
+  "description": "Data ingestion and API backend for Indian village census directory data.",
+  "main": "api/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "dev": "node --watch api/server.js",
+    "start": "node api/server.js",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:deploy": "prisma migrate deploy",
+    "import:villages": "node scripts/import-villages.js",
+    "seed:api-client": "node scripts/seed-api-client.js",
+    "smoke:test": "node scripts/smoke-test.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.7.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "ioredis": "^5.4.1",
+    "pino": "^9.5.0",
+    "pino-http": "^10.3.0",
+    "uuid": "^11.1.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "prisma": "^6.7.0"
+  }
+}

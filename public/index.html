@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Indian Village API</title>
+    <style>
+      :root {
+        --bg: #f4efe6;
+        --panel: rgba(255, 250, 242, 0.92);
+        --panel-strong: #fffdf8;
+        --ink: #1f1d1a;
+        --muted: #625b52;
+        --accent: #006466;
+        --accent-soft: #e0f0eb;
+        --border: rgba(31, 29, 26, 0.08);
+        --shadow: 0 24px 60px rgba(62, 45, 20, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at top left, rgba(232, 208, 170, 0.7), transparent 30%),
+          radial-gradient(circle at bottom right, rgba(0, 100, 102, 0.14), transparent 28%),
+          linear-gradient(180deg, #fbf7f0 0%, var(--bg) 100%);
+        min-height: 100vh;
+      }
+
+      .shell {
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 32px 20px 48px;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 24px;
+        align-items: stretch;
+      }
+
+      .hero-card,
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(8px);
+      }
+
+      .hero-card {
+        padding: 36px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        border-radius: 999px;
+        padding: 8px 14px;
+        font-size: 14px;
+        margin-bottom: 18px;
+      }
+
+      h1 {
+        margin: 0 0 14px;
+        font-size: clamp(34px, 5vw, 62px);
+        line-height: 0.95;
+        letter-spacing: -0.04em;
+      }
+
+      .lede {
+        font-size: 18px;
+        line-height: 1.7;
+        color: var(--muted);
+        max-width: 62ch;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+        margin-top: 24px;
+      }
+
+      .stat {
+        background: var(--panel-strong);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 16px;
+      }
+
+      .stat strong {
+        display: block;
+        font-size: 24px;
+        margin-bottom: 4px;
+      }
+
+      .stat span {
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .panel {
+        padding: 24px;
+      }
+
+      .panel h2,
+      .section h2 {
+        margin: 0 0 14px;
+        font-size: 24px;
+      }
+
+      .api-key-box {
+        display: grid;
+        gap: 12px;
+      }
+
+      input,
+      select,
+      button {
+        width: 100%;
+        border-radius: 14px;
+        border: 1px solid rgba(31, 29, 26, 0.14);
+        padding: 12px 14px;
+        font: inherit;
+        background: white;
+      }
+
+      button {
+        background: var(--accent);
+        color: white;
+        border: none;
+        cursor: pointer;
+        font-weight: 700;
+      }
+
+      button:hover {
+        filter: brightness(0.98);
+      }
+
+      .section-grid {
+        margin-top: 28px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+
+      .section {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        padding: 24px;
+        box-shadow: var(--shadow);
+      }
+
+      .endpoints {
+        display: grid;
+        gap: 10px;
+      }
+
+      .endpoint {
+        background: var(--panel-strong);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 14px;
+      }
+
+      .endpoint code {
+        font-size: 14px;
+        color: var(--accent);
+        font-weight: 700;
+      }
+
+      .playground {
+        display: grid;
+        gap: 12px;
+      }
+
+      pre {
+        margin: 0;
+        background: #151515;
+        color: #f8f2e8;
+        padding: 16px;
+        border-radius: 18px;
+        overflow: auto;
+        min-height: 280px;
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      .footnote {
+        margin-top: 20px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      @media (max-width: 900px) {
+        .hero,
+        .section-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <article class="hero-card">
+          <div class="eyebrow">Village Directory Data Platform</div>
+          <h1>Indian Village API</h1>
+          <p class="lede">
+            A normalized backend for Census-style village directory files, with API-key
+            protection, autocomplete search, pagination, and import tooling for large state
+            workbooks.
+          </p>
+          <div class="stats">
+            <div class="stat">
+              <strong>4</strong>
+              <span>Normalized location levels</span>
+            </div>
+            <div class="stat">
+              <strong>1000</strong>
+              <span>Chunked insert batch size</span>
+            </div>
+            <div class="stat">
+              <strong>/v1</strong>
+              <span>REST API base path</span>
+            </div>
+            <div class="stat">
+              <strong>5000/day</strong>
+              <span>Default per-key request limit</span>
+            </div>
+          </div>
+        </article>
+
+        <aside class="panel">
+          <h2>Quick Call</h2>
+          <div class="api-key-box">
+            <label>
+              API Key
+              <input id="apiKey" placeholder="Paste X-API-Key here" />
+            </label>
+            <label>
+              Endpoint
+              <select id="endpoint">
+                <option value="/v1/states">GET /v1/states</option>
+                <option value="/v1/autocomplete?q=kochi&hierarchyLevel=village">GET /v1/autocomplete</option>
+              </select>
+            </label>
+            <button id="runQuickCall" type="button">Run Request</button>
+          </div>
+          <p class="footnote">
+            This page is served from the API itself and is useful as a lightweight smoke test.
+          </p>
+        </aside>
+      </section>
+
+      <section class="section-grid">
+        <article class="section">
+          <h2>Available Endpoints</h2>
+          <div class="endpoints">
+            <div class="endpoint">
+              <code>GET /health</code>
+              <div>Unauthenticated health probe.</div>
+            </div>
+            <div class="endpoint">
+              <code>GET /v1/states</code>
+              <div>Lists all states.</div>
+            </div>
+            <div class="endpoint">
+              <code>GET /v1/states/:id/districts</code>
+              <div>Lists districts for a state.</div>
+            </div>
+            <div class="endpoint">
+              <code>GET /v1/districts/:id/subdistricts</code>
+              <div>Lists subdistricts for a district.</div>
+            </div>
+            <div class="endpoint">
+              <code>GET /v1/subdistricts/:id/villages?page=&limit=</code>
+              <div>Lists villages with pagination.</div>
+            </div>
+            <div class="endpoint">
+              <code>GET /v1/autocomplete?q=&hierarchyLevel=</code>
+              <div>Searches states, districts, subdistricts, or villages.</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="section">
+          <h2>Response Preview</h2>
+          <div class="playground">
+            <pre id="output">{
+  "message": "Run a request from the panel above."
+}</pre>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script>
+      const apiKeyInput = document.getElementById("apiKey");
+      const endpointSelect = document.getElementById("endpoint");
+      const output = document.getElementById("output");
+
+      document.getElementById("runQuickCall").addEventListener("click", async () => {
+        output.textContent = "Loading...";
+
+        try {
+          const response = await fetch(endpointSelect.value, {
+            headers: {
+              "X-API-Key": apiKeyInput.value
+            }
+          });
+
+          const body = await response.json();
+          output.textContent = JSON.stringify(body, null, 2);
+        } catch (error) {
+          output.textContent = JSON.stringify({ error: error.message }, null, 2);
+        }
+      });
+    </script>
+  </body>
+</html>

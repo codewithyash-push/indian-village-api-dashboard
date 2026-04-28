@@ -1,0 +1,75 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model State {
+  id         Int        @id @default(autoincrement())
+  name       String     @unique @db.VarChar(120)
+  districts  District[]
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+
+  @@map("states")
+}
+
+model District {
+  id           Int           @id @default(autoincrement())
+  name         String        @db.VarChar(120)
+  stateId      Int           @map("state_id")
+  state        State         @relation(fields: [stateId], references: [id], onDelete: Restrict)
+  subDistricts SubDistrict[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@unique([stateId, name])
+  @@index([stateId])
+  @@map("districts")
+}
+
+model SubDistrict {
+  id         Int       @id @default(autoincrement())
+  name       String    @db.VarChar(150)
+  districtId Int       @map("district_id")
+  district   District  @relation(fields: [districtId], references: [id], onDelete: Restrict)
+  villages   Village[]
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@unique([districtId, name])
+  @@index([districtId])
+  @@map("subdistricts")
+}
+
+model Village {
+  id            BigInt       @id @default(autoincrement())
+  name          String       @db.VarChar(180)
+  code          String?      @unique @db.VarChar(40)
+  subDistrictId Int          @map("subdistrict_id")
+  subDistrict   SubDistrict  @relation(fields: [subDistrictId], references: [id], onDelete: Restrict)
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  @@unique([subDistrictId, name])
+  @@index([name])
+  @@index([subDistrictId])
+  @@map("villages")
+}
+
+model ApiClient {
+  id              Int       @id @default(autoincrement())
+  name            String    @db.VarChar(120)
+  apiKey          String    @unique @map("api_key") @db.VarChar(120)
+  secretHash      String?   @map("secret_hash") @db.VarChar(128)
+  isActive        Boolean   @default(true) @map("is_active")
+  rateLimitPerDay Int       @default(5000) @map("rate_limit_per_day")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  @@index([isActive])
+  @@map("api_clients")
+}
