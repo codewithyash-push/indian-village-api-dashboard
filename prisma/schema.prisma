@@ -7,19 +7,38 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model State {
-  id         Int        @id @default(autoincrement())
-  name       String     @unique @db.VarChar(120)
-  districts  District[]
-  createdAt  DateTime   @default(now())
-  updatedAt  DateTime   @updatedAt
+model Country {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique @db.VarChar(120)
+  code      String   @unique @db.VarChar(10)
+  states    State[]
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
+  @@map("countries")
+}
+
+model State {
+  id          Int               @id @default(autoincrement())
+  name        String            @db.VarChar(120)
+  code        String?           @db.VarChar(20)
+  countryId   Int?              @map("country_id")
+  country     Country?          @relation(fields: [countryId], references: [id], onDelete: Restrict)
+  districts   District[]
+  userAccess  UserStateAccess[]
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  @@unique([countryId, code])
+  @@unique([countryId, name])
+  @@index([countryId])
   @@map("states")
 }
 
 model District {
   id           Int           @id @default(autoincrement())
   name         String        @db.VarChar(120)
+  code         String?       @db.VarChar(20)
   stateId      Int           @map("state_id")
   state        State         @relation(fields: [stateId], references: [id], onDelete: Restrict)
   subDistricts SubDistrict[]
@@ -34,6 +53,7 @@ model District {
 model SubDistrict {
   id         Int       @id @default(autoincrement())
   name       String    @db.VarChar(150)
+  code       String?   @db.VarChar(20)
   districtId Int       @map("district_id")
   district   District  @relation(fields: [districtId], references: [id], onDelete: Restrict)
   villages   Village[]
@@ -63,13 +83,48 @@ model Village {
 model ApiClient {
   id              Int       @id @default(autoincrement())
   name            String    @db.VarChar(120)
+  email           String?   @db.VarChar(180)
+  planType        String    @default("starter") @map("plan_type") @db.VarChar(40)
   apiKey          String    @unique @map("api_key") @db.VarChar(120)
   secretHash      String?   @map("secret_hash") @db.VarChar(128)
   isActive        Boolean   @default(true) @map("is_active")
   rateLimitPerDay Int       @default(5000) @map("rate_limit_per_day")
+  stateAccess     UserStateAccess[]
+  apiLogs         ApiLog[]
   createdAt       DateTime  @default(now()) @map("created_at")
   updatedAt       DateTime  @updatedAt @map("updated_at")
 
+  @@index([email])
   @@index([isActive])
   @@map("api_clients")
+}
+
+model UserStateAccess {
+  id          Int       @id @default(autoincrement())
+  apiClientId Int       @map("api_client_id")
+  stateId     Int       @map("state_id")
+  apiClient   ApiClient @relation(fields: [apiClientId], references: [id], onDelete: Cascade)
+  state       State     @relation(fields: [stateId], references: [id], onDelete: Cascade)
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  @@unique([apiClientId, stateId])
+  @@index([stateId])
+  @@map("user_state_access")
+}
+
+model ApiLog {
+  id             BigInt    @id @default(autoincrement())
+  apiClientId    Int?      @map("api_client_id")
+  apiClient      ApiClient? @relation(fields: [apiClientId], references: [id], onDelete: SetNull)
+  endpoint       String    @db.VarChar(240)
+  method         String    @db.VarChar(12)
+  statusCode     Int       @map("status_code")
+  responseTimeMs Float     @map("response_time_ms")
+  ipAddress      String?   @map("ip_address") @db.VarChar(80)
+  userAgent      String?   @map("user_agent") @db.VarChar(320)
+  createdAt      DateTime  @default(now()) @map("created_at")
+
+  @@index([createdAt])
+  @@index([apiClientId, createdAt])
+  @@map("api_logs")
 }

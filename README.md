@@ -10,6 +10,7 @@ Production-oriented Node.js, Prisma, and PostgreSQL backend for ingesting Census
 - `routes/` Versioned REST endpoints.
 - `scripts/` Import entrypoints and failed-row logs.
 - `services/` Database, import, autocomplete, and response services.
+- `public/` Client dashboard served by the API.
 
 ## Quick Start
 
@@ -91,5 +92,24 @@ npm run smoke:test -- http://localhost:3000 your_api_key_here
 - `GET /v1/districts/:id/subdistricts`
 - `GET /v1/subdistricts/:id/villages?page=1&limit=20`
 - `GET /v1/autocomplete?q=kochi&hierarchyLevel=village&limit=10`
+- `GET /v1/client/dashboard`
+- `GET /v1/admin/dashboard`
 
 Every `/v1` request requires `X-API-Key`. Non-GET requests additionally validate `X-API-Secret` when the client has a stored secret hash.
+
+## Dashboard
+
+Start the API and open `http://localhost:3000`. Enter a seeded `X-API-Key` to view:
+
+- Daily API usage and remaining quota
+- State, district, sub-district, and village coverage
+- Recent API logs
+- A built-in endpoint tester
+
+## Architecture Notes
+
+- Node.js and Express provide the REST runtime.
+- PostgreSQL stores normalized country, state, district, sub-district, village, client, access, and API log tables.
+- Prisma owns schema and migrations.
+- Redis powers distributed daily rate limiting.
+- Static dashboard assets are served from Express and can be moved to Vite/React when a separate frontend deployment is needed.

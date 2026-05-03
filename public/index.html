@@ -3,328 +3,169 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Indian Village API</title>
+    <title>Indian Village API Dashboard</title>
     <style>
       :root {
-        --bg: #f4efe6;
-        --panel: rgba(255, 250, 242, 0.92);
-        --panel-strong: #fffdf8;
-        --ink: #1f1d1a;
-        --muted: #625b52;
-        --accent: #006466;
-        --accent-soft: #e0f0eb;
-        --border: rgba(31, 29, 26, 0.08);
-        --shadow: 0 24px 60px rgba(62, 45, 20, 0.08);
+        --bg: #f7f8fa;
+        --panel: #ffffff;
+        --ink: #182026;
+        --muted: #66717c;
+        --line: #dce2e8;
+        --brand: #0f766e;
+        --warn: #b45309;
+        --bad: #b91c1c;
       }
-
-      * {
-        box-sizing: border-box;
-      }
-
+      * { box-sizing: border-box; }
       body {
         margin: 0;
-        font-family: Georgia, "Times New Roman", serif;
         color: var(--ink);
-        background:
-          radial-gradient(circle at top left, rgba(232, 208, 170, 0.7), transparent 30%),
-          radial-gradient(circle at bottom right, rgba(0, 100, 102, 0.14), transparent 28%),
-          linear-gradient(180deg, #fbf7f0 0%, var(--bg) 100%);
-        min-height: 100vh;
+        background: var(--bg);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       }
-
-      .shell {
-        max-width: 1160px;
-        margin: 0 auto;
-        padding: 32px 20px 48px;
-      }
-
-      .hero {
-        display: grid;
-        grid-template-columns: 1.2fr 0.8fr;
-        gap: 24px;
-        align-items: stretch;
-      }
-
-      .hero-card,
-      .panel {
+      header {
+        border-bottom: 1px solid var(--line);
         background: var(--panel);
-        border: 1px solid var(--border);
-        border-radius: 24px;
-        box-shadow: var(--shadow);
-        backdrop-filter: blur(8px);
       }
-
-      .hero-card {
-        padding: 36px;
-      }
-
-      .eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        background: var(--accent-soft);
-        color: var(--accent);
-        border-radius: 999px;
-        padding: 8px 14px;
-        font-size: 14px;
-        margin-bottom: 18px;
-      }
-
-      h1 {
-        margin: 0 0 14px;
-        font-size: clamp(34px, 5vw, 62px);
-        line-height: 0.95;
-        letter-spacing: -0.04em;
-      }
-
-      .lede {
-        font-size: 18px;
-        line-height: 1.7;
-        color: var(--muted);
-        max-width: 62ch;
-      }
-
-      .stats {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 14px;
-        margin-top: 24px;
-      }
-
-      .stat {
-        background: var(--panel-strong);
-        border: 1px solid var(--border);
-        border-radius: 18px;
-        padding: 16px;
-      }
-
-      .stat strong {
-        display: block;
-        font-size: 24px;
-        margin-bottom: 4px;
-      }
-
-      .stat span {
-        color: var(--muted);
-        font-size: 14px;
-      }
-
-      .panel {
-        padding: 24px;
-      }
-
-      .panel h2,
-      .section h2 {
-        margin: 0 0 14px;
-        font-size: 24px;
-      }
-
-      .api-key-box {
-        display: grid;
-        gap: 12px;
-      }
-
-      input,
-      select,
-      button {
-        width: 100%;
-        border-radius: 14px;
-        border: 1px solid rgba(31, 29, 26, 0.14);
-        padding: 12px 14px;
+      .bar, main { max-width: 1240px; margin: 0 auto; padding: 18px 20px; }
+      .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+      h1 { margin: 0; font-size: 22px; letter-spacing: 0; }
+      .keybox { display: grid; grid-template-columns: minmax(220px, 360px) 132px; gap: 10px; }
+      input, select, button {
+        min-height: 40px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 9px 11px;
         font: inherit;
         background: white;
       }
-
-      button {
-        background: var(--accent);
-        color: white;
-        border: none;
-        cursor: pointer;
-        font-weight: 700;
-      }
-
-      button:hover {
-        filter: brightness(0.98);
-      }
-
-      .section-grid {
-        margin-top: 28px;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 24px;
-      }
-
-      .section {
+      button { border-color: var(--brand); background: var(--brand); color: white; font-weight: 700; cursor: pointer; }
+      main { display: grid; gap: 18px; }
+      .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+      .panel, .metric {
         background: var(--panel);
-        border: 1px solid var(--border);
-        border-radius: 24px;
-        padding: 24px;
-        box-shadow: var(--shadow);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 16px;
       }
-
-      .endpoints {
-        display: grid;
-        gap: 10px;
-      }
-
-      .endpoint {
-        background: var(--panel-strong);
-        border: 1px solid var(--border);
-        border-radius: 16px;
-        padding: 14px;
-      }
-
-      .endpoint code {
-        font-size: 14px;
-        color: var(--accent);
-        font-weight: 700;
-      }
-
-      .playground {
-        display: grid;
-        gap: 12px;
-      }
-
+      .metric span, label, .muted { color: var(--muted); font-size: 13px; }
+      .metric strong { display: block; margin-top: 8px; font-size: 28px; line-height: 1; }
+      .split { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; }
+      h2 { margin: 0 0 12px; font-size: 17px; }
+      table { width: 100%; border-collapse: collapse; font-size: 13px; }
+      th, td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+      th { color: var(--muted); font-weight: 700; }
+      .tester { display: grid; gap: 10px; }
       pre {
         margin: 0;
-        background: #151515;
-        color: #f8f2e8;
-        padding: 16px;
-        border-radius: 18px;
+        min-height: 260px;
         overflow: auto;
-        min-height: 280px;
-        font-size: 13px;
-        line-height: 1.6;
+        padding: 14px;
+        border-radius: 8px;
+        background: #101820;
+        color: #e8eef4;
+        font-size: 12px;
+        line-height: 1.55;
       }
-
-      .footnote {
-        margin-top: 20px;
-        color: var(--muted);
-        font-size: 14px;
-      }
-
+      .ok { color: var(--brand); font-weight: 700; }
+      .err { color: var(--bad); font-weight: 700; }
       @media (max-width: 900px) {
-        .hero,
-        .section-grid {
-          grid-template-columns: 1fr;
-        }
+        .bar, .split { grid-template-columns: 1fr; display: grid; }
+        .keybox, .grid { grid-template-columns: 1fr; }
       }
     </style>
   </head>
   <body>
-    <main class="shell">
-      <section class="hero">
-        <article class="hero-card">
-          <div class="eyebrow">Village Directory Data Platform</div>
-          <h1>Indian Village API</h1>
-          <p class="lede">
-            A normalized backend for Census-style village directory files, with API-key
-            protection, autocomplete search, pagination, and import tooling for large state
-            workbooks.
-          </p>
-          <div class="stats">
-            <div class="stat">
-              <strong>4</strong>
-              <span>Normalized location levels</span>
-            </div>
-            <div class="stat">
-              <strong>1000</strong>
-              <span>Chunked insert batch size</span>
-            </div>
-            <div class="stat">
-              <strong>/v1</strong>
-              <span>REST API base path</span>
-            </div>
-            <div class="stat">
-              <strong>5000/day</strong>
-              <span>Default per-key request limit</span>
-            </div>
-          </div>
-        </article>
+    <header>
+      <div class="bar">
+        <div>
+          <h1>Indian Village API Dashboard</h1>
+          <div class="muted">Client usage, data coverage, request logs, and API testing.</div>
+        </div>
+        <div class="keybox">
+          <input id="apiKey" placeholder="X-API-Key" />
+          <button id="loadDashboard" type="button">Load</button>
+        </div>
+      </div>
+    </header>
 
-        <aside class="panel">
-          <h2>Quick Call</h2>
-          <div class="api-key-box">
-            <label>
-              API Key
-              <input id="apiKey" placeholder="Paste X-API-Key here" />
-            </label>
-            <label>
-              Endpoint
-              <select id="endpoint">
-                <option value="/v1/states">GET /v1/states</option>
-                <option value="/v1/autocomplete?q=kochi&hierarchyLevel=village">GET /v1/autocomplete</option>
-              </select>
-            </label>
-            <button id="runQuickCall" type="button">Run Request</button>
-          </div>
-          <p class="footnote">
-            This page is served from the API itself and is useful as a lightweight smoke test.
-          </p>
-        </aside>
+    <main>
+      <section class="grid">
+        <div class="metric"><span>Calls Today</span><strong id="callsToday">-</strong></div>
+        <div class="metric"><span>Remaining</span><strong id="remainingToday">-</strong></div>
+        <div class="metric"><span>Avg Response</span><strong id="avgResponse">-</strong></div>
+        <div class="metric"><span>Villages</span><strong id="villages">-</strong></div>
       </section>
 
-      <section class="section-grid">
-        <article class="section">
-          <h2>Available Endpoints</h2>
-          <div class="endpoints">
-            <div class="endpoint">
-              <code>GET /health</code>
-              <div>Unauthenticated health probe.</div>
-            </div>
-            <div class="endpoint">
-              <code>GET /v1/states</code>
-              <div>Lists all states.</div>
-            </div>
-            <div class="endpoint">
-              <code>GET /v1/states/:id/districts</code>
-              <div>Lists districts for a state.</div>
-            </div>
-            <div class="endpoint">
-              <code>GET /v1/districts/:id/subdistricts</code>
-              <div>Lists subdistricts for a district.</div>
-            </div>
-            <div class="endpoint">
-              <code>GET /v1/subdistricts/:id/villages?page=&limit=</code>
-              <div>Lists villages with pagination.</div>
-            </div>
-            <div class="endpoint">
-              <code>GET /v1/autocomplete?q=&hierarchyLevel=</code>
-              <div>Searches states, districts, subdistricts, or villages.</div>
-            </div>
-          </div>
+      <section class="grid">
+        <div class="metric"><span>States</span><strong id="states">-</strong></div>
+        <div class="metric"><span>Districts</span><strong id="districts">-</strong></div>
+        <div class="metric"><span>Sub-Districts</span><strong id="subDistricts">-</strong></div>
+        <div class="metric"><span>Plan</span><strong id="plan">-</strong></div>
+      </section>
+
+      <section class="split">
+        <article class="panel">
+          <h2>Recent API Logs</h2>
+          <table>
+            <thead><tr><th>Time</th><th>Method</th><th>Endpoint</th><th>Status</th><th>ms</th></tr></thead>
+            <tbody id="logs"><tr><td colspan="5" class="muted">Load a dashboard to view logs.</td></tr></tbody>
+          </table>
         </article>
 
-        <article class="section">
-          <h2>Response Preview</h2>
-          <div class="playground">
-            <pre id="output">{
-  "message": "Run a request from the panel above."
-}</pre>
+        <article class="panel">
+          <h2>Endpoint Tester</h2>
+          <div class="tester">
+            <select id="endpoint">
+              <option value="/v1/client/dashboard">GET /v1/client/dashboard</option>
+              <option value="/v1/states">GET /v1/states</option>
+              <option value="/v1/autocomplete?q=Manibeli&hierarchyLevel=village">GET /v1/autocomplete</option>
+            </select>
+            <button id="runRequest" type="button">Run Request</button>
+            <pre id="output">{"message":"Enter an API key and load the dashboard."}</pre>
           </div>
         </article>
       </section>
     </main>
 
     <script>
-      const apiKeyInput = document.getElementById("apiKey");
-      const endpointSelect = document.getElementById("endpoint");
-      const output = document.getElementById("output");
+      const $ = (id) => document.getElementById(id);
+      const fmt = (n) => Number(n || 0).toLocaleString("en-IN");
 
-      document.getElementById("runQuickCall").addEventListener("click", async () => {
-        output.textContent = "Loading...";
+      async function api(path) {
+        const response = await fetch(path, { headers: { "X-API-Key": $("apiKey").value } });
+        const body = await response.json();
+        if (!response.ok) throw new Error(body.error?.message || "Request failed");
+        return body;
+      }
 
+      async function loadDashboard() {
         try {
-          const response = await fetch(endpointSelect.value, {
-            headers: {
-              "X-API-Key": apiKeyInput.value
-            }
-          });
-
-          const body = await response.json();
-          output.textContent = JSON.stringify(body, null, 2);
+          const body = await api("/v1/client/dashboard");
+          const data = body.data;
+          $("callsToday").textContent = fmt(data.usage.callsToday);
+          $("remainingToday").textContent = fmt(data.usage.remainingToday);
+          $("avgResponse").textContent = `${data.usage.avgResponseTimeMs} ms`;
+          $("villages").textContent = fmt(data.coverage.villages);
+          $("states").textContent = fmt(data.coverage.states);
+          $("districts").textContent = fmt(data.coverage.districts);
+          $("subDistricts").textContent = fmt(data.coverage.subDistricts);
+          $("plan").textContent = data.client.planType;
+          $("logs").innerHTML = data.recentLogs.length
+            ? data.recentLogs.map((log) => `<tr><td>${new Date(log.createdAt).toLocaleString()}</td><td>${log.method}</td><td>${log.endpoint}</td><td class="${log.statusCode >= 400 ? "err" : "ok"}">${log.statusCode}</td><td>${log.responseTimeMs}</td></tr>`).join("")
+            : `<tr><td colspan="5" class="muted">No requests logged yet.</td></tr>`;
+          $("output").textContent = JSON.stringify(body, null, 2);
         } catch (error) {
-          output.textContent = JSON.stringify({ error: error.message }, null, 2);
+          $("output").textContent = JSON.stringify({ error: error.message }, null, 2);
+        }
+      }
+
+      $("loadDashboard").addEventListener("click", loadDashboard);
+      $("runRequest").addEventListener("click", async () => {
+        try {
+          $("output").textContent = JSON.stringify(await api($("endpoint").value), null, 2);
+          await loadDashboard();
+        } catch (error) {
+          $("output").textContent = JSON.stringify({ error: error.message }, null, 2);
         }
       });
     </script>

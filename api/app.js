@@ -10,6 +10,7 @@ const { requireApiKey } = require('../middleware/auth');
 const { rateLimit } = require('../middleware/rate-limit');
 const { errorHandler } = require('../middleware/error-handler');
 const { sendSuccess } = require('../services/response');
+const { attachApiLogger } = require('../services/api-log.service');
 
 const app = express();
 
@@ -30,6 +31,7 @@ app.get('/health', (req, res) =>
 
 app.use(requireApiKey);
 app.use(rateLimit);
+app.use(attachApiLogger);
 app.use('/v1', routes);
 app.use(errorHandler);
 
